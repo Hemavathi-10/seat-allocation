@@ -1,0 +1,171 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="db_examModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="tbl_Class">
+          <Key>
+            <PropertyRef Name="Class_id" />
+          </Key>
+          <Property Name="Class_id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Class_no" Type="nvarchar" MaxLength="50" />
+          <Property Name="Capacity" Type="int" />
+          <Property Name="Active_flag" Type="bit" />
+        </EntityType>
+        <EntityType Name="tbl_classdet">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Stu_id" Type="nvarchar" MaxLength="50" />
+          <Property Name="Class_id" Type="nvarchar" MaxLength="50" />
+          <Property Name="Dept_id" Type="int" />
+          <Property Name="Active_flag" Type="bit" />
+          <Property Name="Table_no" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="tbl_Dept">
+          <Key>
+            <PropertyRef Name="Dept_id" />
+          </Key>
+          <Property Name="Dept_id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Dept_name" Type="varchar" MaxLength="50" />
+          <Property Name="Active_flag" Type="bit" />
+        </EntityType>
+        <EntityType Name="tbl_Student">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Stu_id" Type="nvarchar" MaxLength="50" />
+          <Property Name="Stu_name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Dept" Type="int" />
+          <Property Name="Active_flag" Type="bit" />
+        </EntityType>
+        <EntityContainer Name="db_examModelStoreContainer">
+          <EntitySet Name="tbl_Class" EntityType="Self.tbl_Class" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_classdet" EntityType="Self.tbl_classdet" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_Dept" EntityType="Self.tbl_Dept" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_Student" EntityType="Self.tbl_Student" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="db_examModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="db_examEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="tbl_Class" EntityType="db_examModel.tbl_Class" />
+          <EntitySet Name="tbl_classdet" EntityType="db_examModel.tbl_classdet" />
+          <EntitySet Name="tbl_Dept" EntityType="db_examModel.tbl_Dept" />
+          <EntitySet Name="tbl_Student" EntityType="db_examModel.tbl_Student" />
+        </EntityContainer>
+        <EntityType Name="tbl_Class">
+          <Key>
+            <PropertyRef Name="Class_id" />
+          </Key>
+          <Property Name="Class_id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Class_no" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Capacity" Type="Int32" />
+          <Property Name="Active_flag" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="tbl_classdet">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Stu_id" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Class_id" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Dept_id" Type="Int32" />
+          <Property Name="Active_flag" Type="Boolean" />
+          <Property Name="Table_no" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="tbl_Dept">
+          <Key>
+            <PropertyRef Name="Dept_id" />
+          </Key>
+          <Property Name="Dept_id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Dept_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Active_flag" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="tbl_Student">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Stu_id" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Stu_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Dept" Type="Int32" />
+          <Property Name="Active_flag" Type="Boolean" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="db_examModelStoreContainer" CdmEntityContainer="db_examEntities">
+          <EntitySetMapping Name="tbl_Class">
+            <EntityTypeMapping TypeName="db_examModel.tbl_Class">
+              <MappingFragment StoreEntitySet="tbl_Class">
+                <ScalarProperty Name="Active_flag" ColumnName="Active_flag" />
+                <ScalarProperty Name="Capacity" ColumnName="Capacity" />
+                <ScalarProperty Name="Class_no" ColumnName="Class_no" />
+                <ScalarProperty Name="Class_id" ColumnName="Class_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_classdet">
+            <EntityTypeMapping TypeName="db_examModel.tbl_classdet">
+              <MappingFragment StoreEntitySet="tbl_classdet">
+                <ScalarProperty Name="Table_no" ColumnName="Table_no" />
+                <ScalarProperty Name="Active_flag" ColumnName="Active_flag" />
+                <ScalarProperty Name="Dept_id" ColumnName="Dept_id" />
+                <ScalarProperty Name="Class_id" ColumnName="Class_id" />
+                <ScalarProperty Name="Stu_id" ColumnName="Stu_id" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Dept">
+            <EntityTypeMapping TypeName="db_examModel.tbl_Dept">
+              <MappingFragment StoreEntitySet="tbl_Dept">
+                <ScalarProperty Name="Active_flag" ColumnName="Active_flag" />
+                <ScalarProperty Name="Dept_name" ColumnName="Dept_name" />
+                <ScalarProperty Name="Dept_id" ColumnName="Dept_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Student">
+            <EntityTypeMapping TypeName="db_examModel.tbl_Student">
+              <MappingFragment StoreEntitySet="tbl_Student">
+                <ScalarProperty Name="Active_flag" ColumnName="Active_flag" />
+                <ScalarProperty Name="Dept" ColumnName="Dept" />
+                <ScalarProperty Name="Stu_name" ColumnName="Stu_name" />
+                <ScalarProperty Name="Stu_id" ColumnName="Stu_id" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
